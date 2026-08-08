@@ -1,0 +1,50 @@
+# Changelog
+
+This file records material changes to the project in reverse chronological order.
+
+## 2026-08-08
+
+### Phase 2 validation and documentation
+
+- Executed the reproducible staging validation harness against the authoritative source workbook.
+- Completed 25 source-to-staging reconciliation checks with an overall status of `PASS`.
+- Confirmed 9,994 source rows and 9,994 transformed staging rows.
+- Reconciled Total Sales at $2,297,200.8603 and Total Profit at $286,397.0217.
+- Confirmed that all 11 occurrences of Postal Code `05408` retained the leading zero.
+- Confirmed zero missing primary identifiers and zero invalid dates, quantities, discounts, sales values, or profit values.
+- Confirmed 296 unique returned Order IDs, with no unmatched or duplicate return records.
+- Confirmed four unique Regions, four assigned regional managers, and no unmatched sales Regions.
+- Confirmed that eight repeated `Order ID + Product ID` combinations are valid source lines with distinct Row IDs.
+- Added the final validation outcome and technical scope boundary to `docs/validation_report.md`.
+- Revised `README.md` to document the business objective, current status, validation results, repository structure, and remaining work.
+- Updated `.gitignore` to exclude locally generated validation output while retaining `logs/.gitkeep`.
+- Verified that the Excel workbook package contains no compressed-data errors.
+- Updated `docs/decision_log.md` to preserve the reported Excel session while marking workbook-level embedding and refresh as unverified.
+- Expanded `docs/analysis_journal.md` with the independently verified Phase 2 results and the remaining Excel tests.
+- Updated `docs/metric_catalog.md` with governed definitions for Total Sales, Total Profit, and Profit Margin.
+- Revised `docs/acceptance_test_checklist.md` to distinguish completed Python validation from outstanding desktop Excel tests.
+
+## 2026-08-06
+
+### Phase 2 staging development
+
+- Created `excel/Automated_Superstore_Executive_Reporting.xlsx` as the production staging workbook.
+- Revised `stg_Orders` to preserve source `Profit Margin` as `LegacyProfitMargin`.
+- Added Power Query M definitions for `dq_OrdersExceptions`, `stg_Returns`, `stg_People`, and `pSourceWorkbookPath`.
+- Reproduced the approved staging logic against the authoritative source without modifying the source workbook.
+- Added formula-driven reconciliation support to the production staging workbook.
+- Documented the governed profit-margin calculation as total Profit divided by total Sales.
+- Added the reproducible validation harness at `tests/execute_staging_validation.py`.
+- Recorded that the M definitions are supplied separately and that their workbook-level embedding has not been independently verified.
+- Recorded that a true desktop Excel `Refresh All` test remains outstanding.
+- Updated `docs/Superstore_Migration_Inventory.xlsx` with confirmed design decisions and Phase 2 validation requirements.
+
+### Phase 1 source assessment
+
+- Safely extracted and inventoried the authoritative legacy project archive.
+- Identified `Sample Superstore.xlsx` as the authoritative transaction source.
+- Verified 10 worksheets, one Excel Table, 22 hidden defined names, PivotTables, and legacy visualization assets.
+- Verified 9,994 transaction rows and the required business-key and financial baselines.
+- Copied only the authoritative workbook into `data/raw/`.
+- Added the initial Power Query staging specification for `stg_Orders`.
+- Added migration documentation and the Phase 1 acceptance checklist.

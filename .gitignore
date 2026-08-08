@@ -1,0 +1,14 @@
+exports/*
+!exports/.gitkeep
+logs/*
+!logs/.gitkeep
+~$*
+*.tmp
+*.temp
+.DS_Store
+
+# Historical release archives
+*.zip
+
+# Local workbook backups
+excel/backups/
