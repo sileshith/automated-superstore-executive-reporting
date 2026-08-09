@@ -4,6 +4,18 @@ This file records material changes to the project in reverse chronological order
 
 ## 2026-08-08
 
+### Phase 2 desktop refresh and workbook acceptance
+
+- Confirmed that the supplied Power Query M definitions are embedded in the production workbook.
+- Confirmed that `pSourceWorkbookPath` references the approved authoritative source workbook.
+- Completed a desktop Excel `Refresh All` without reported errors.
+- Directly verified 9,994 Orders rows, 296 Returns rows, four People rows, and zero Orders exception rows.
+- Confirmed that all 31 workbook reconciliation checks return `PASS`.
+- Confirmed that the refreshed worksheet outputs match the independently validated staging baselines.
+- Verified that Power Pivot and DAX authoring are unavailable in the installed Excel for Mac environment.
+- Adopted a Mac-compatible Phase 3 architecture using Power Query, worksheet tables, standard PivotTables, governed worksheet calculations, and dedicated aggregation tables.
+- Marked all outstanding Phase 2 workbook acceptance tests complete.
+
 ### Phase 2 validation and documentation
 
 - Executed the reproducible staging validation harness against the authoritative source workbook.

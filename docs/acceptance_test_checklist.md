@@ -31,23 +31,23 @@
 
 ## Outstanding Excel Workbook Tests
 
-- [ ] Independently inspect the staging values loaded in the production workbook.
-- [ ] Import or confirm the supplied M definitions in desktop Excel Power Query.
-- [ ] Confirm that `pSourceWorkbookPath` points to the approved local raw workbook.
-- [ ] Perform a true desktop Excel `Refresh All`.
-- [ ] Confirm that every query refreshes without errors.
-- [ ] Verify that the refreshed query outputs match the validated source-to-staging baselines.
-- [ ] Verify that the workbook reconciliation formulas return the expected results.
+- [x] Independently inspect the staging values loaded in the production workbook.
+- [x] Import or confirm the supplied M definitions in desktop Excel Power Query.
+- [x] Confirm that `pSourceWorkbookPath` points to the approved local raw workbook.
+- [x] Perform a true desktop Excel `Refresh All`.
+- [x] Confirm that every query refreshes without errors.
+- [x] Verify that the refreshed query outputs match the validated source-to-staging baselines.
+- [x] Verify that the workbook reconciliation formulas return the expected results.
 
 ## Later Phases
 
 - [ ] Build the fact and dimension tables.
 - [ ] Create and validate model relationships.
-- [ ] Create and validate governed DAX measures.
+- [ ] Create and validate governed Power Query and worksheet measures compatible with Excel for Mac.
 - [ ] Build PivotTables and the executive dashboard.
 - [ ] Add targets, scenarios, automation, logging, and PDF export.
 - [ ] Complete source-to-model reconciliation after every refresh.
 
 ## Evidence Boundary
 
-The completed Phase 2 checks apply to the independently reproduced transformation executed by `tests/execute_staging_validation.py`. They do not prove that the production workbook contains the supplied M definitions or that its loaded staging worksheets result from a successful desktop Excel `Refresh All`.
+The completed Phase 2 checks apply to the independently reproduced transformation executed by `tests/execute_staging_validation.py`. The supplied M definitions have now been confirmed in desktop Excel Power Query, the approved source path has been confirmed, and a desktop Excel `Refresh All` completed without reported errors. Direct inspection confirmed that all refreshed worksheet outputs match their validated baselines and that all workbook reconciliation checks return PASS.

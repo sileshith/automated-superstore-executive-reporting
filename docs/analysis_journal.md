@@ -165,3 +165,21 @@
   - Perform a true Excel `Refresh All`.
   - Verify refreshed query outputs and workbook reconciliation formulas.
   - Build the curated model, relationships, DAX measures, PivotTables, and dashboard only after the staging layer is confirmed.
+
+### Step 2.6: Desktop Excel Refresh and Workbook Verification
+
+- Date: 2026-08-08
+- Platform: Microsoft Excel for Mac.
+- Confirmed that the supplied Power Query M definitions are embedded in the production workbook.
+- Confirmed that `pSourceWorkbookPath` points to the approved authoritative source.
+- Performed a desktop Excel `Refresh All` with no reported query errors.
+- Directly inspected the refreshed worksheet outputs.
+- Verified 9,994 records in `stg_Orders`.
+- Verified 296 records in `stg_Returns`.
+- Verified four records in `stg_People`.
+- Verified zero records in `dq_OrdersExceptions`.
+- Confirmed that all 31 workbook reconciliation checks return `PASS`.
+- Confirmed that the refreshed outputs match the independently validated source-to-staging baselines.
+- Platform finding: Power Pivot and DAX authoring are unavailable in the installed Excel for Mac environment.
+- Phase 3 implementation decision: Build fact and dimension tables with Power Query, use worksheet tables and standard PivotTables, and implement governed calculations through Power Query, worksheet formulas, and dedicated aggregation tables where required.
+- Phase 2 status: Complete.
