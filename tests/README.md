@@ -1,18 +1,20 @@
-# Tests
+# Validation harness
 
-`execute_staging_validation.py` is the reproducible Phase 2 staging harness. It reads the authoritative workbook without modifying it, executes the approved staging rules, and writes a JSON intermediate for workbook construction and reconciliation.
+`execute_staging_validation.py` independently reproduces the approved staging rules and validates source schema, row counts, identifiers, data types, financial totals, date logic, Postal Code preservation, Returns, and People coverage.
 
-The harness checks:
+## Run
 
-- exact schemas and row counts
-- source and staging column counts
-- duplicate and missing business keys
-- Postal Code character preservation
-- Sales and Profit totals
-- date ranges and ship-date order
-- discount, quantity, sales, and profit validity
-- legacy margin reconciliation
-- Returns uniqueness, indicator standardization, and unmatched Order IDs
-- People Region uniqueness, manager completeness, and Region coverage
+From the repository root:
 
-The workbook and documentation record the results. A true Power Query Refresh All test remains pending until the M definitions are embedded in desktop Excel.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python tests/execute_staging_validation.py \
+  "data/raw/Sample Superstore.xlsx" \
+  "logs/staging_validation_results.json"
+```
+
+Expected result: all 25 checks pass and `overall_status` is `PASS`.
+
+The harness does not replace desktop Excel testing of Power Query refresh behavior, PivotTables, slicers, charts, formatting, or save/reopen integrity. Those results are documented in `docs/final_validation_report.md`.

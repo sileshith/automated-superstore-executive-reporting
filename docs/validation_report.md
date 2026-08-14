@@ -1,4 +1,6 @@
 # Phase 2 Source-to-Staging Validation Report
+
+> Historical phase report. For completed-workbook certification and publication results, see `final_validation_report.md`.
 ## Passed source checks
 
 | Check | Result |
@@ -72,6 +74,4 @@ The generated JSON is retained locally as an intermediate validation artifact an
 
 ## Scope boundary
 
-This validation confirms the source schema, staging transformations, data types, row-level quality rules, and reconciliation totals produced by the Python validation harness. It does not independently verify the contents of the production Excel workbook.
-
-The exact Power Query M definitions are supplied separately. Their presence in the production workbook and the results of a true desktop Excel `Refresh All` have not been independently verified. Dimensions, relationships, DAX measures, PivotTables, dashboard development, targets, and automation have not started.
+This Phase 2 report confirms the source schema, staging transformations, data types, row-level quality rules, and reconciliation totals produced by the Python validation harness. Later project phases completed the desktop Excel query inspection, curated analytical layers, governed calculations, PivotTables, dashboards, workbook controls, and release testing. See `final_validation_report.md` for the completed-workbook result.

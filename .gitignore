@@ -6,6 +6,9 @@ logs/*
 *.tmp
 *.temp
 .DS_Store
+.venv/
+__pycache__/
+*.pyc
 
 # Historical release archives
 *.zip

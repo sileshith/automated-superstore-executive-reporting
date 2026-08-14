@@ -183,3 +183,113 @@
 - Platform finding: Power Pivot and DAX authoring are unavailable in the installed Excel for Mac environment.
 - Phase 3 implementation decision: Build fact and dimension tables with Power Query, use worksheet tables and standard PivotTables, and implement governed calculations through Power Query, worksheet formulas, and dedicated aggregation tables where required.
 - Phase 2 status: Complete.
+
+## Phase 3: Mac-Compatible Dimensional and Reporting Model
+
+### Step 3.1: Model Architecture
+
+- Date: 2026-08-08
+- Confirmed the 22-column `stg_Orders` schema.
+- Confirmed that `stg_Returns` has one record per returned Order ID.
+- Confirmed that `stg_People` has one record per Region.
+- Approved reusable Date, Customer, Product, Geography, and Ship Mode dimensions.
+- Approved `fact_Sales` at one row per `SalesLineID`.
+- Approved `rpt_SalesAnalysis` as the flattened source for standard PivotTables.
+- Approved `agg_OrderMetrics` at one row per Order ID for correct order and return metrics.
+- Deferred physical Data Model relationships and DAX because they are unavailable in Excel for Mac.
+
+## 2026-08-08: Phase 3 Product-Key Validation
+
+The initial product-dimension review showed that `ProductID` alone was not unique because some identifiers were associated with different product names. The model was corrected before loading the Phase 3 queries into Excel.
+
+The governed product key now consists of `ProductID`, `ProductName`, `Category`, and `SubCategory`. Validation confirmed 1,894 unique product rows and a many-to-one relationship from the 9,994 sales lines to the product dimension. Sales and profit totals remained unchanged after the test join.
+
+
+## Phase 4: Governed KPI Implementation and Validation
+
+### Step 4.1: Post-Phase 3 Workbook Backup
+
+- Date: 2026-08-08
+- Production workbook: `excel/Automated_Superstore_Executive_Reporting.xlsx`
+- Backup workbook: `excel/backups/Automated_Superstore_Executive_Reporting_post_phase3_2026-08-08.xlsx`
+- Production workbook SHA-256: `86376e4223135164a57bf302524cbdfc5133de12dd15aed8f0e19aeb7596738a`
+- Backup workbook SHA-256: `86376e4223135164a57bf302524cbdfc5133de12dd15aed8f0e19aeb7596738a`
+- File size: 5.9 MB for each workbook.
+- Byte-for-byte backup verification: Passed.
+- Result: The completed Phase 3 workbook was preserved before Phase 4 KPI implementation.
+- Status: Completed.
+
+### Step 4.2: Executive KPI Validation Worksheet
+
+- Date: 2026-08-08
+- Worksheet created: `KPI_Validation`
+- Validation structure:
+  - Column A: KPI name
+  - Column B: Calculated value
+  - Column C: Independently established expected value
+  - Column D: Validation status
+- Calculations use the governed reporting tables created during Phase 3.
+- Transaction-level KPIs use `rpt_SalesAnalysis`.
+- Order-level KPIs use `agg_OrderMetrics`.
+- Customer count uses `dim_Customer`.
+- Every validation returned `PASS`.
+
+### Step 4.3: Validated KPI Results
+
+| KPI | Current Excel calculation | Validated baseline | Status |
+|---|---|---:|---|
+| Total Sales | `SUM(rpt_SalesAnalysis[Sales])` | $2,297,200.86 | PASS |
+| Total Profit | `SUM(rpt_SalesAnalysis[Profit])` | $286,397.02 | PASS |
+| Profit Margin | Total Profit divided by Total Sales | 12.47% | PASS |
+| Sales-Line Count | `ROWS(rpt_SalesAnalysis[SalesLineID])` | 9,994 | PASS |
+| Unique Order Count | `SUM(agg_OrderMetrics[OrderCount])` | 5,009 | PASS |
+| Returned Order Count | `SUM(agg_OrderMetrics[ReturnedOrderCount])` | 296 | PASS |
+| Return Rate | Returned Order Count divided by Unique Order Count | 5.91% | PASS |
+| Average Order Value | `AVERAGE(agg_OrderMetrics[OrderSales])` | $458.61 | PASS |
+| Average Shipping Time | `AVERAGE(agg_OrderMetrics[ShippingDays])` | 3.96 days | PASS |
+| Units Sold | `SUM(rpt_SalesAnalysis[Quantity])` | 37,873 | PASS |
+| Unique Customer Count | `ROWS(dim_Customer[CustomerKey])` | 793 | PASS |
+
+### Step 4.4: Validation Rules
+
+- Whole-number counts were compared using exact equality.
+- Total Sales and Total Profit were validated within $0.01.
+- Profit Margin and Return Rate were validated using small decimal tolerances to accommodate floating-point precision.
+- Average Order Value was validated within $0.01.
+- Average Shipping Time was validated within 0.01 day.
+- All 11 calculated values reconciled with their expected baselines.
+- No KPI returned `CHECK` after the appropriate validation tolerances were applied.
+
+### Step 4.5: KPI Worksheet Formatting
+
+- The worksheet title was merged and centered across columns A through D.
+- The title uses a dark navy fill with white bold text.
+- Column headers use a coordinated blue fill with white bold text.
+- Calculated values use pale peach fill `#FCE4D6`.
+- Expected values use pale blue fill `#DDEBF7`.
+- Passing results use pale green fill `#E2F0D9`.
+- PASS text uses dark green `#375623`, bold formatting, and centered alignment.
+- KPI labels are left-aligned.
+- Numeric values are right-aligned.
+- Status results are centered.
+- Currency, percentage, count, and duration formats were applied according to each metric.
+- Worksheet gridlines were hidden.
+- Result: The validation sheet provides a compact and auditable quality-control record.
+
+### Step 4.6: Metric Catalog Update
+
+- File updated: `docs/metric_catalog.md`
+- Backup created: `docs/metric_catalog_pre_phase4_2026-08-08.md`
+- Original and backup SHA-256: `e1ab211f5c994a838350ef229918be54b55836c4dd22d9061f04312fff3b6454`
+- The catalog status was updated through Phase 4.
+- All 11 implemented KPIs now have governed definitions, sources, formulas, baselines, validation methods, limitations, and implementation status.
+- The outdated metrics-awaiting-confirmation section was replaced.
+- Metrics requiring later time-series or business-rule development remain reserved for future phases.
+- Structural verification found 15 second-level headings, matching the intended catalog structure.
+- Status: Completed.
+
+### Step 4.7: Phase 4 KPI Layer Conclusion
+
+The Phase 4 KPI layer is complete and validated. The calculations preserve the model’s approved grains and business rules. Sales-line measures use the transaction-level reporting table, order measures use the one-row-per-order aggregation table, and the customer count uses the governed customer dimension.
+
+The next work is to create standard PivotTables from the reporting tables and use their outputs to construct the executive dashboard.

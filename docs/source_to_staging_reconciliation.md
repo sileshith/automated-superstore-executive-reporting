@@ -1,5 +1,7 @@
 # Source-to-Staging Reconciliation
 
+> This document records the Phase 2 reconciliation foundation. The previously outstanding desktop Excel tests were subsequently completed; see `final_validation_report.md` for the certified release state.
+
 ## Purpose
 
 This document records the results of the reproducible staging transformation and reconciliation process. The validation harness applied the approved transformation logic to the authoritative `Orders`, `Returns`, and `People` sources without modifying the source workbook.
@@ -100,11 +102,4 @@ This calculation produces a sales-weighted aggregate margin and reconciles with 
 
 The Python validation harness confirms the source schema, approved transformation logic, staging row counts, data-quality rules, and reconciliation totals.
 
-The repository also contains a production staging workbook and the exact Power Query M definitions in `power_query/`. The M definitions are not embedded in the workbook because the current build environment cannot create Excel's proprietary Data Mashup package.
-
-The following tests remain outstanding:
-
-- Independent inspection of the production workbook's loaded staging values
-- Importing the supplied M definitions into desktop Excel
-- Performing a true Excel `Refresh All`
-- Confirming refreshed query outputs and workbook reconciliation formulas
+The repository contains the certified portfolio workbook and the exact Power Query M definitions in `power_query/`. During later desktop Excel phases, the query definitions, approved source path, loaded outputs, and workbook reconciliation formulas were inspected and validated. A desktop `Refresh All` completed without reported query errors. See `final_validation_report.md` for the completed release certification.

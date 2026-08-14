@@ -45,4 +45,30 @@
 - Boundary: The validation harness did not independently inspect the staging values loaded in the production workbook.
 - Clarification: The exact Power Query M definitions are retained separately in `power_query/`. Their presence in the repository does not prove that they are embedded in the workbook's proprietary Data Mashup package.
 - Effect: Earlier statements about successful query embedding or workbook-level staging validation must not be treated as verified unless confirmed through direct workbook inspection and a true desktop Excel `Refresh All` test.
-- Outstanding work: Inspect the production workbook's loaded staging values, import or confirm the supplied M definitions in desktop Excel, perform `Refresh All`, and verify the refreshed outputs and reconciliation formulas.
+- Resolution: Completed on 2026-08-08. Direct workbook inspection confirmed the embedded queries, approved source path, successful desktop `Refresh All`, matching staging outputs, and 31 passing workbook reconciliation checks.
+
+## D-008: Adopt a Mac-Compatible Hybrid Star Architecture
+
+- Date: 2026-08-08
+- Decision: Build reusable dimensions, a transaction-level sales fact, a flattened reporting table, and a separate order-level aggregation table.
+- Reason: Excel for Mac supports Power Query and standard PivotTables but does not provide Power Pivot relationships or DAX authoring.
+- Transaction grain: One row per unique source `Row ID`, renamed `SalesLineID`.
+- Order grain: One row per unique `Order ID` in the dedicated order aggregation.
+- Dimensions: Date, Customer, Product, Geography, and Ship Mode.
+- Fact table: `fact_Sales`.
+- Flattened PivotTable source: `rpt_SalesAnalysis`.
+- Order-level metric source: `agg_OrderMetrics`.
+- Return rule: Returned Order Count must count unique orders, not sales lines.
+- Margin rule: Aggregate Profit Margin equals Total Profit divided by Total Sales.
+- Compatibility rule: Standard PivotTables will use prepared worksheet tables without relying on Data Model relationships.
+- Future migration: The reusable dimensions and fact table may be loaded into Power Pivot and governed with DAX when Windows Excel becomes available.
+
+## 2026-08-08: Use a Composite Product Dimension Key
+
+**Decision:** Identify a product-dimension row using the combination of `ProductID`, `ProductName`, `Category`, and `SubCategory`.
+
+**Reason:** The source data reuses some `ProductID` values for different product names. Thirty-two product IDs do not uniquely identify a single product-dimension row. A join using only `ProductID` could therefore duplicate sales lines and overstate reported sales and profit.
+
+**Implementation:** `fact_Sales` joins to `dim_Product` using all four governed product fields. `ProductKey` remains the surrogate key stored in the fact table.
+
+**Validation:** The composite key produced 1,894 unique product rows, preserved all 9,994 sales lines, assigned every sales line a `ProductKey`, and preserved the original sales and profit totals.

@@ -1,16 +1,18 @@
-# Production workbook
+# Certified portfolio workbook
 
-`Automated_Superstore_Executive_Reporting.xlsx` is the Phase 2 production staging workbook.
+The authoritative release workbook is:
 
-It contains:
+`Automated_Superstore_Executive_Reporting_PORTFOLIO_FINAL_POLISHED_2026-08-12.xlsx`
 
-- Control
-- Reconciliation
-- Margin Reconciliation
-- Query Catalog
-- `stg_Orders`
-- `dq_OrdersExceptions`
-- `stg_Returns`
-- `stg_People`
+Open it in desktop Excel with external content disabled. Start on `00_Portfolio_Guide`, then use the dashboard and navigation links.
 
-The staging tables are validated snapshots produced from the authoritative source. The exact M definitions are in `power_query`, but they are not embedded in the workbook. Desktop Excel is required for that step.
+Validated baseline:
+
+- Total Sales: `2,297,200.8603`
+- Total Profit: `286,397.0217`
+- Profit Margin: `12.47%`
+- Sales Lines: `9,994`
+- Distinct Orders: `5,009`
+- KPI controls: `11 of 11 PASS`
+
+The workbook passed save, close, full Excel quit, and clean-reopen testing without repair or recovery warnings.

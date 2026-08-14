@@ -2,6 +2,22 @@
 
 This file records material changes to the project in reverse chronological order.
 
+## 2026-08-14
+
+### Version 1.0 portfolio release
+
+- Certified the final polished workbook after controlled save, close, full Excel quit, and clean reopen testing.
+- Confirmed Total Sales of $2,297,200.8603, Total Profit of $286,397.0217, Profit Margin of 12.47%, 9,994 sales lines, and 5,009 distinct orders.
+- Confirmed all 11 workbook KPI validation controls return PASS.
+- Preserved and validated all seven protected profitability PivotTables.
+- Finalized the Executive Dashboard, Profitability Dashboard, Portfolio Guide, KPI Validation, Profitability Filter Workspace, and Control presentation.
+- Added a formula-linked Filtered Results versus Validated Baseline panel to the profitability filter workspace without restructuring the protected PivotTable.
+- Cleared all slicers and filters for the release baseline.
+- Confirmed zero formula errors, zero broken chart-series formulas, and no repair or recovery warning.
+- Archived development workbooks outside the public repository and retained one certified Excel deliverable.
+- Rewrote the repository README as a recruiter-facing project overview.
+- Added the portfolio case study, final validation report, screenshots, reproducibility requirements, license, PDF report, and LinkedIn carousel.
+
 ## 2026-08-08
 
 ### Phase 2 desktop refresh and workbook acceptance

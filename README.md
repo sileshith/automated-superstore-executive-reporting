@@ -1,130 +1,150 @@
 # Automated Executive Sales, Profitability, and Operations Reporting System
 
-## Project overview
+An Excel-based reporting system that transforms 9,994 Superstore order lines into governed executive KPIs, profitability diagnostics, interactive filters, and reproducible validation evidence.
 
-This project modernizes a legacy Superstore analysis workbook into a controlled and reproducible Excel reporting system. The intended solution will support executive analysis of sales, profitability, returns, customers, products, geography, and operational performance.
+![Executive dashboard](assets/executive-dashboard.png)
 
-The project is being developed in phases so that source data, transformation rules, business measures, validation controls, and reporting outputs remain documented and testable.
+## Executive summary
 
-## Current status
+This project goes beyond a static Excel dashboard. It implements a controlled reporting workflow with documented source grain, Power Query transformations, source-to-staging reconciliation, governed KPI definitions, validated PivotTables, formula-linked dashboards, and release-level integrity testing.
 
-Phase 2 source assessment and staging validation are complete.
+The final workbook supports two complementary decisions:
 
-| Item | Current result |
-| --- | --- |
-| Authoritative source workbook | `data/raw/Sample Superstore.xlsx` |
-| Authoritative transaction source | `Orders` worksheet, Excel Table `Table1` |
-| Transaction grain | One row per order line |
-| Source transaction rows | 9,994 |
-| Source Excel Table columns | 22 |
-| Staging rows | 9,994 |
-| Staging columns | 22 |
-| Returns rows | 296 |
-| Regional manager rows | 4 |
-| Data-quality exception rows | 0 |
-| Reconciliation checks | 25 passed |
-| Overall validation status | `PASS` |
-| Dashboard development | Not started |
+- **Executive performance:** How are Sales and Profit changing, and which regions, categories, segments, shipping modes, and states drive performance?
+- **Profitability risk:** Which subcategories and discount bands create or destroy Profit, and where should management investigate?
 
-The 22 source columns consist of 21 core transaction fields and the source-derived `Profit Margin` field. In staging, `Profit Margin` is renamed to `LegacyProfitMargin` and retained only for reconciliation.
+## Headline results
 
-## Business objective
+| KPI | Validated result |
+| --- | ---: |
+| Total Sales | $2,297,200.8603 |
+| Total Profit | $286,397.0217 |
+| Profit Margin | 12.47% |
+| Sales Lines | 9,994 |
+| Distinct Orders | 5,009 |
+| KPI controls | 11 of 11 PASS |
 
-The completed reporting system is intended to provide:
+Profit Margin is governed as **Total Profit / Total Sales**, not as an unweighted average of row-level percentages.
 
-- Consistent executive measures for sales, profit, margin, orders, quantity, discounts, and returns
-- Analysis by time, customer segment, product category, geography, and shipping method
-- Documented metric definitions and transformation rules
-- Reproducible source-to-staging validation
-- Data-quality exception handling
-- Refresh controls and acceptance tests
-- An executive dashboard supported by governed calculations
+## Key business findings
 
-## Confirmed design decisions
+- Discount bands above 20% are associated with negative aggregate Profit in this dataset.
+- The `>32-50%` and `>50%` discount bands generate the largest losses, approximately -$46,057 and -$76,559.
+- The 0% and `>0-15%` bands remain profitable, approximately $320,988 and $10,448.
+- Tables, Supplies, and Bookcases are loss-making subcategories and warrant pricing, cost, and discount-policy review.
+- Profitability varies materially across regions and customer segments, making filtered diagnosis more useful than a company-wide average alone.
 
-- `FactSales` will retain one row per order-line transaction.
-- Source `Row ID` is the unique line identifier and will become `SalesLineID` in the curated model.
-- `Order ID` will remain the business transaction identifier.
-- Repeated `Order ID + Product ID` combinations are retained when their Row IDs differ.
-- Source `Profit Margin` is staged as `LegacyProfitMargin` for reconciliation only.
-- Governed executive profit margin is calculated as total Profit divided by total Sales.
-- Postal Code is stored as text to preserve leading zeros.
-- Region will be modeled separately from detailed geography.
-- The raw source workbook remains unchanged.
+These are descriptive associations, not causal claims. Recommended next steps are controlled pricing and discount tests, followed by monitoring of Profit, Profit Margin, and order volume.
 
-## Validation summary
+## Dashboard views
 
-The staging transformation was reproduced with the Python validation harness:
+### Executive dashboard
+
+The executive view combines headline KPIs with annual trends and performance by category, region, subcategory, customer segment, ship mode, and top states. Region, Segment, Category, and Order Date controls provide interactive analysis.
+
+### Profitability dashboard
+
+![Profitability dashboard - KPI and diagnostic view](assets/profitability-dashboard-top.png)
+
+![Profitability dashboard - regional, segment, and discount analysis](assets/profitability-dashboard-analysis.png)
+
+The profitability view focuses on margin quality, discount exposure, loss-making subcategories, region, and customer segment. A dedicated filter workspace preserves a clean dashboard while supporting Region, Segment, Category, and Order Year selections.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Raw Superstore workbook"] --> B["Power Query staging"]
+    B --> C["Quality and reconciliation controls"]
+    C --> D["Fact and dimension layer"]
+    D --> E["Governed KPI and aggregation layer"]
+    E --> F["Validated PivotTables"]
+    F --> G["Executive dashboard"]
+    F --> H["Profitability dashboard"]
+    C --> I["KPI Validation: 11/11 PASS"]
+```
+
+The implementation uses a Mac-compatible Excel architecture: Power Query, worksheet tables, standard PivotTables, formula-linked support tables, and explicit validation controls.
+
+## Workbook organization
+
+Visible worksheets appear in presentation order:
+
+1. `00_Portfolio_Guide`
+2. `dash_Executive`
+3. `dash_Profitability`
+4. `KPI_Validation`
+5. `pvt_Profitability`
+6. `Control`
+
+Technical staging, calculation, query, fact, dimension, aggregation, and supporting PivotTable sheets remain hidden but auditable.
+
+## Data-quality and integrity controls
+
+- Source and staging row counts reconcile at 9,994.
+- Total Sales and Total Profit reconcile exactly within documented numerical tolerance.
+- Source `Row ID` is unique and becomes the sales-line identifier.
+- All 11 occurrences of postal code `05408` preserve the leading zero.
+- No missing primary business identifiers were found.
+- No invalid dates, quantities, discounts, Sales, or Profit values were found.
+- All Returns order identifiers match the Orders source.
+- Every sales region has an assigned regional manager.
+- All 11 workbook KPI controls pass.
+- All seven protected profitability PivotTables survived save, close, full Excel quit, and clean reopen testing.
+- The final workbook opened without repair, recovery, or unreadable-content warnings.
+
+See [final validation report](docs/final_validation_report.md) and [metric catalog](docs/metric_catalog.md).
+
+## Reproduce the source validation
+
+Requirements:
+
+- Python 3.11+
+- Dependencies in `requirements.txt`
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python tests/execute_staging_validation.py \
   "data/raw/Sample Superstore.xlsx" \
   "logs/staging_validation_results.json"
 ```
 
-All 25 reconciliation checks passed. Confirmed results include:
+Expected result: `overall_status` equals `PASS` and all 25 source-to-staging checks pass.
 
-- Source and staging row counts reconcile at 9,994.
-- Total Sales reconcile at $2,297,200.8603.
-- Total Profit reconcile at $286,397.0217.
-- All 11 instances of Postal Code `05408` retain the leading zero.
-- No missing primary identifiers were found.
-- No invalid dates, quantities, discounts, sales values, or profit values were found.
-- All Returns Order IDs match the Orders source.
-- Every sales Region has a regional manager.
-- Eight repeated `Order ID + Product ID` combinations were confirmed as valid source lines.
+The Python harness independently validates source schema, transformation rules, data types, data-quality conditions, and reconciliation totals. Desktop Excel is required to inspect embedded Power Query behavior, PivotTables, slicers, charts, and workbook presentation.
 
-The generated validation JSON is retained locally and excluded from version control. Permanent validation evidence is documented in `docs/validation_report.md`.
+## Final deliverables
 
-## Excel and Power Query scope
+- [Certified Excel workbook](excel/Automated_Superstore_Executive_Reporting_PORTFOLIO_FINAL_POLISHED_2026-08-12.xlsx)
+- [Portfolio case study](docs/portfolio_case_study.md)
+- [Professional PDF report](reports/Automated_Superstore_Portfolio_Case_Study.pdf)
+- [LinkedIn document carousel](reports/Automated_Superstore_LinkedIn_Carousel.pdf)
+- [Final validation report](docs/final_validation_report.md)
+- [Power Query definitions](power_query/)
+- [Reproducible validation harness](tests/execute_staging_validation.py)
 
-The repository includes:
+## Limitations
 
-- A production staging workbook at `excel/Automated_Superstore_Executive_Reporting.xlsx`
-- Exact Power Query M definitions in `power_query/`
-- A reproducible Python staging and validation harness in `tests/`
-- Source inventories, reconciliation records, metric definitions, and acceptance criteria in `docs/`
+- The dataset covers 2014-2017 and does not represent current operating performance.
+- The analysis is descriptive; it does not establish that discounts cause losses.
+- Business targets and external benchmarks were not supplied.
+- External content is intentionally disabled when opening the portfolio workbook.
+- Excel for Mac shaped the technical design and available automation surface.
 
-The Python validation confirms the source schema, transformation logic, data types, row-level quality rules, and reconciliation totals. It does not independently verify the contents of the production Excel workbook.
+## Repository map
 
-The Power Query definitions are supplied as separate `.pq` files. They are not embedded in the workbook because the current build environment cannot create Excel's proprietary Data Mashup package. Desktop Excel is required to import the queries and perform a true `Refresh All` test.
+```text
+assets/       Portfolio screenshots
+data/raw/     Authoritative source workbook
+docs/         Case study, metrics, reconciliation, and validation evidence
+excel/        Certified portfolio workbook
+power_query/  Power Query M definitions
+reports/      Professional PDF and LinkedIn carousel
+tests/        Reproducible validation harness
+```
 
-## Repository structure
+## License and data attribution
 
-- `config/`: parameter and configuration guidance
-- `data/raw/`: immutable source workbook
-- `data/targets/`: placeholder for future business targets
-- `data/quarantine/`: exception-handling documentation
-- `docs/`: project decisions, inventories, validation evidence, and acceptance tests
-- `excel/`: production Excel workbook
-- `exports/`: placeholder for future report exports
-- `logs/`: local validation and future refresh logs
-- `power_query/`: Power Query M definitions and specifications
-- `tests/`: reproducible staging and validation scripts
-
-## Key documentation
-
-Review these files for detailed project evidence:
-
-- `docs/source_inventory.md`
-- `docs/Superstore_Migration_Inventory.xlsx`
-- `docs/source_to_staging_reconciliation.md`
-- `docs/validation_report.md`
-- `docs/metric_catalog.md`
-- `docs/decision_log.md`
-- `docs/acceptance_test_checklist.md`
-- `docs/analysis_journal.md`
-
-## Remaining work
-
-The following phases have not started:
-
-- Curated fact and dimension tables
-- Data Model relationships
-- Governed measures
-- PivotTables and supporting analysis
-- Executive dashboard
-- Business targets
-- Refresh automation
-- Final acceptance testing
-- Portfolio presentation and report exports
+Project code and original documentation are released under the MIT License. The Sample Superstore workbook is included as demonstration data and remains subject to the terms of its original provider; the project license does not relicense third-party data.
