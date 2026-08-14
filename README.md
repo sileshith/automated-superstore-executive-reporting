@@ -120,7 +120,7 @@ The Python harness independently validates source schema, transformation rules, 
 - [Certified Excel workbook](excel/Automated_Superstore_Executive_Reporting_PORTFOLIO_FINAL_POLISHED_2026-08-12.xlsx)
 - [Portfolio case study](docs/portfolio_case_study.md)
 - [Professional PDF report](reports/Automated_Superstore_Portfolio_Case_Study.pdf)
-- [LinkedIn document carousel](reports/Automated_Superstore_LinkedIn_Carousel.pdf)
+- [Visual portfolio case study](reports/Automated_Superstore_Executive_Reporting_Visual_Case_Study.pdf)
 - [Final validation report](docs/final_validation_report.md)
 - [Power Query definitions](power_query/)
 - [Reproducible validation harness](tests/execute_staging_validation.py)
@@ -141,7 +141,7 @@ data/raw/     Authoritative source workbook
 docs/         Case study, metrics, reconciliation, and validation evidence
 excel/        Certified portfolio workbook
 power_query/  Power Query M definitions
-reports/      Professional PDF and LinkedIn carousel
+reports/      Professional report and visual portfolio case study
 tests/        Reproducible validation harness
 ```
 

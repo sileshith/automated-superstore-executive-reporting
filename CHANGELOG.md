@@ -4,6 +4,12 @@ This file records material changes to the project in reverse chronological order
 
 ## 2026-08-14
 
+### Visual case-study refresh
+
+- Replaced the platform-specific LinkedIn carousel with a professionally named 12-page visual portfolio case study.
+- Strengthened the discount and product-mix findings with responsible association language and controlled-testing recommendations.
+- Added descriptive PDF metadata and a clickable repository link.
+
 ### Version 1.0 portfolio release
 
 - Certified the final polished workbook after controlled save, close, full Excel quit, and clean reopen testing.
@@ -16,7 +22,7 @@ This file records material changes to the project in reverse chronological order
 - Confirmed zero formula errors, zero broken chart-series formulas, and no repair or recovery warning.
 - Archived development workbooks outside the public repository and retained one certified Excel deliverable.
 - Rewrote the repository README as a recruiter-facing project overview.
-- Added the portfolio case study, final validation report, screenshots, reproducibility requirements, license, PDF report, and LinkedIn carousel.
+- Added the portfolio case study, final validation report, screenshots, reproducibility requirements, license, PDF report, and visual portfolio case study.
 
 ## 2026-08-08
 
