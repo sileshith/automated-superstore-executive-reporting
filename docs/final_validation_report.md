@@ -88,6 +88,8 @@ No new PivotTable was created.
 
 ## Integrity test
 
+Release integrity testing was performed in Excel for Mac. Windows compatibility was not independently certified.
+
 The workbook completed this sequence:
 
 1. Authorized save

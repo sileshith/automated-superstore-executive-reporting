@@ -2,6 +2,18 @@
 
 This file records material changes to the project in reverse chronological order.
 
+## 2026-08-20
+
+### Portfolio evidence and repository-hygiene refresh
+
+- Added a polished executive dashboard and a focused loss-making subcategory visual to the recruiter-facing README.
+- Added an independently reconciled decision-evidence table covering category, region, state, and subcategory results.
+- Added the editable 12-slide PowerPoint source alongside the published visual case-study PDF.
+- Clarified that release integrity testing was performed in Excel for Mac and that Windows compatibility was not independently certified.
+- Removed redundant loose screenshots and standardized retained visual filenames under `assets/`.
+- Re-ran the pinned 25-check source-to-staging validation harness with an overall result of `PASS`.
+- Regenerated the release checksum manifest after the reviewed changes.
+
 ## 2026-08-14
 
 ### Visual case-study refresh

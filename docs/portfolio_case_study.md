@@ -57,8 +57,10 @@ All 11 workbook KPI validation controls return `PASS`.
 
 1. **High-discount bands are the principal profitability risk.** Aggregate Profit becomes negative above the `>15-20%` band. The `>32-50%` and `>50%` bands generate approximately -$46,057 and -$76,559.
 2. **No-discount orders fund most of the profit pool.** The 0% band contributes approximately $320,988 in Profit; the `>0-15%` band remains positive at approximately $10,448.
-3. **Several subcategories destroy value.** Tables, Supplies, and Bookcases report negative Profit and merit targeted pricing, cost, and product-mix investigation.
-4. **Profitability is uneven across business dimensions.** Region and customer-segment comparisons show that company-wide averages conceal meaningful differences.
+3. **Three subcategories report aggregate losses.** Tables (-$17,725.48), Bookcases (-$3,472.56), and Supplies (-$1,189.10) merit targeted pricing, cost, discount, and product-mix investigation.
+4. **Technology leads category Sales.** Technology contributes $836,154.03, compared with $741,999.80 for Furniture and $719,047.03 for Office Supplies.
+5. **Sales and Profit are geographically concentrated.** The West leads regional Sales at $725,457.82. California contributes $457,687.63 in Sales and $76,381.39 in Profit; New York contributes $310,876.27 in Sales and $74,038.55 in Profit.
+6. **Profitability is uneven across business dimensions.** Region and customer-segment comparisons show that company-wide averages conceal meaningful differences.
 
 ### Recommendations
 
@@ -79,6 +81,7 @@ These recommendations are hypotheses for controlled testing; the descriptive dat
 - Seven protected profitability PivotTables passed controlled save and clean-reopen testing.
 - Formula and chart-source scans returned zero errors.
 - External content remained disabled throughout final publication testing.
+- Release integrity testing was performed in Excel for Mac; Windows compatibility was not independently certified.
 
 ### Outcome
 

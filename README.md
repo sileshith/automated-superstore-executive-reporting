@@ -2,7 +2,7 @@
 
 An Excel-based reporting system that transforms 9,994 Superstore order lines into governed executive KPIs, profitability diagnostics, interactive filters, and reproducible validation evidence.
 
-![Executive dashboard](assets/executive-dashboard.png)
+![Executive dashboard showing validated KPIs, annual performance, state, category, region, segment, and shipping-mode results](assets/executive-dashboard-portfolio.png)
 
 ## Executive summary
 
@@ -36,6 +36,21 @@ Profit Margin is governed as **Total Profit / Total Sales**, not as an unweighte
 
 These are descriptive associations, not causal claims. Recommended next steps are controlled pricing and discount tests, followed by monitoring of Profit, Profit Margin, and order volume.
 
+### Decision evidence
+
+| Business lens | Validated result |
+| --- | ---: |
+| Leading category by Sales | Technology — $836,154.03 |
+| Leading region by Sales | West — $725,457.82 |
+| Leading state by Sales | California — $457,687.63 Sales / $76,381.39 Profit |
+| Second-leading state by Sales | New York — $310,876.27 Sales / $74,038.55 Profit |
+| Largest positive subcategory | Copiers — $55,617.82 Profit |
+| Largest loss-making subcategory | Tables — -$17,725.48 Profit |
+
+![Loss-making subcategories: Tables, Bookcases, and Supplies](assets/loss-making-subcategories.png)
+
+The loss chart deliberately shows aggregate Profit rather than implying causal product performance. Tables, Bookcases, and Supplies should be investigated by discount, region, segment, and cost-to-serve before any assortment decision.
+
 ## Dashboard views
 
 ### Executive dashboard
@@ -65,6 +80,8 @@ flowchart LR
 ```
 
 The implementation uses a Mac-compatible Excel architecture: Power Query, worksheet tables, standard PivotTables, formula-linked support tables, and explicit validation controls.
+
+Release testing was performed in Excel for Mac. Windows compatibility was not independently certified.
 
 ## Workbook organization
 
@@ -121,6 +138,7 @@ The Python harness independently validates source schema, transformation rules, 
 - [Portfolio case study](docs/portfolio_case_study.md)
 - [Professional PDF report](reports/Automated_Superstore_Portfolio_Case_Study.pdf)
 - [Visual portfolio case study](reports/Automated_Superstore_Executive_Reporting_Visual_Case_Study.pdf)
+- [Editable visual case-study source](reports/Automated_Superstore_Executive_Reporting_Case_Study.pptx)
 - [Final validation report](docs/final_validation_report.md)
 - [Power Query definitions](power_query/)
 - [Reproducible validation harness](tests/execute_staging_validation.py)

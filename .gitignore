@@ -6,9 +6,14 @@ logs/*
 *.tmp
 *.temp
 .DS_Store
+Thumbs.db
 .venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+*.bak
+*.orig
+*.swp
 
 # Historical release archives
 *.zip
