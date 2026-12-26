@@ -33,6 +33,7 @@ Profit Margin is governed as **Total Profit / Total Sales**, not as an unweighte
 - The 0% and `>0-15%` bands remain profitable, approximately $320,988 and $10,448.
 - Tables, Supplies, and Bookcases are loss-making subcategories and warrant pricing, cost, and discount-policy review.
 - Profitability varies materially across regions and customer segments, making filtered diagnosis more useful than a company-wide average alone.
+- East and West show no detectable difference in mean profit per order line ($32.14 vs $33.85, two-sided p = 0.76). See the [regional comparison](docs/regional_comparison.md).
 
 These are descriptive associations, not causal claims. Recommended next steps are controlled pricing and discount tests, followed by monitoring of Profit, Profit Margin, and order volume.
 
@@ -142,6 +143,7 @@ The Python harness independently validates source schema, transformation rules, 
 - [Final validation report](docs/final_validation_report.md)
 - [Power Query definitions](power_query/)
 - [Reproducible validation harness](tests/execute_staging_validation.py)
+- [East vs West comparison and correction note](docs/regional_comparison.md)
 
 ## Limitations
 

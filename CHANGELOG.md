@@ -2,6 +2,16 @@
 
 This file records material changes to the project in reverse chronological order.
 
+## 2026-12-26
+
+### East vs West test correction
+
+- Corrected the legacy `A_B_Test` sheet, where the "West" group contained rows from all regions.
+- Corrected result: no detectable difference in mean profit per order line (two-sided p = 0.76, previously shown as 0.49 from the wrong groups).
+- Documented that this is an observational comparison, not a randomized A/B test.
+- Added `docs/regional_comparison.md` and `tests/verify_regional_comparison.py`.
+- Dashboards, KPIs, and Power Query outputs are unaffected.
+
 ## 2026-08-20
 
 ### Portfolio evidence and repository-hygiene refresh

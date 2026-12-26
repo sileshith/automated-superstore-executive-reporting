@@ -2,7 +2,7 @@
 
 ## Source and staging
 
-- [x] Authoritative source identified and preserved unchanged.
+- [x] Authoritative source identified; `Orders`, `Returns`, and `People` preserved unchanged. The legacy `A_B_Test` sheet was corrected on 2026-12-26.
 - [x] Transaction grain documented as one row per order line.
 - [x] Source and staging reconcile at 9,994 rows and 22 columns.
 - [x] Total Sales and Total Profit reconcile.

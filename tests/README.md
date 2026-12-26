@@ -17,4 +17,12 @@ python tests/execute_staging_validation.py \
 
 Expected result: all 25 checks pass and `overall_status` is `PASS`.
 
+To check the East vs West comparison against `Orders`:
+
+```bash
+python tests/verify_regional_comparison.py "data/raw/Sample Superstore.xlsx"
+```
+
+Expected result: all 11 checks pass.
+
 The harness does not replace desktop Excel testing of Power Query refresh behavior, PivotTables, slicers, charts, formatting, or save/reopen integrity. Those results are documented in `docs/final_validation_report.md`.

@@ -16,7 +16,8 @@ This document records the verified contents and structure of the legacy Supersto
 ## Authoritative workbook
 
 - File: `Sample Superstore.xlsx`
-- SHA-256: `278af022ddc2d8bbcb26efc77f5f865fa1b66e9c09a4dfcf048c1c30a042fb7b`
+- SHA-256: `ca7ad45260a4c1443f1e575b9179480eff6edd4e8edf860e19831beeea39e968`
+- SHA-256 before the 2026-12-26 correction to `A_B_Test`: `278af022ddc2d8bbcb26efc77f5f865fa1b66e9c09a4dfcf048c1c30a042fb7b`
 - Worksheets: 10
 - Excel Tables: 1
 - Defined names: 22
@@ -36,7 +37,7 @@ All 22 defined names are hidden system, filter-related, or chart-helper names. N
 | `Descriptive_Correlation` | `B1:AG114` | Legacy descriptive and correlation analysis |
 | `Histog_Box_Charts` | `A1:AG9995` | Copied measures, bin definitions, and charts |
 | `Pivot_Analysis` | `A1:W126` | Legacy PivotTables and charts |
-| `A_B_Test` | `A1:G12841` | Legacy t-test work area |
+| `A_B_Test` | `A1:G6052` | Legacy t-test work area; corrected 2026-12-26, see `regional_comparison.md` |
 | `ANOVA_Regression` | `A1:AA10022` | Legacy ANOVA and regression work area |
 | `Forcasting` | `A1:O9995` | Legacy forecasting work area; source spelling retained |
 | `Dashboard` | `A1` | Blank worksheet placeholder |
@@ -81,7 +82,7 @@ The authoritative transaction grain is one row per order-line transaction.
 - Use `LegacyProfitMargin` only for reconciliation.
 - Convert Postal Code to text before applying other data types.
 - Stage the sources in this order: Orders, Returns, and People.
-- Leave the authoritative source workbook unchanged.
+- Leave the authoritative source data (`Orders`, `Returns`, `People`) unchanged.
 
 Eight `Order ID + Product ID` combinations occur twice. Each occurrence has a distinct Row ID, so these records represent valid source lines and are not duplicates.
 

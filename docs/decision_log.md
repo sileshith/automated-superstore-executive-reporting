@@ -72,3 +72,13 @@
 **Implementation:** `fact_Sales` joins to `dim_Product` using all four governed product fields. `ProductKey` remains the surrogate key stored in the fact table.
 
 **Validation:** The composite key produced 1,894 unique product rows, preserved all 9,994 sales lines, assigned every sales line a `ProductKey`, and preserved the original sales and profit totals.
+
+## 2026-12-26: Correct the Legacy East vs West Test
+
+**Decision:** Replace the contents of the legacy `A_B_Test` sheet in the source workbook instead of only documenting the error.
+
+**Reason:** The "West" group held 9,992 rows from all regions. Anyone opening the workbook would have seen an invalid comparison.
+
+**Implementation:** Only that worksheet was changed. All other workbook parts are byte-identical to the previous version, which remains in Git history.
+
+**Validation:** `tests/verify_regional_comparison.py` recomputes the test from `Orders`, and all 25 source-to-staging checks still pass.
